@@ -1,0 +1,58 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Firebase ###
+**/firebase-admin.json
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+
+### API Keys and Secrets ###
+# 로컬 개발용 설정 파일 (API 키 포함 가능)
+src/main/resources/application-local.yml
+*.local.yml
+*.local.properties
+.env
+.env.local
+.env.*.local
+
+### API Keys in config files ###
+# API 키가 포함된 설정 파일은 Git에 커밋하지 마세요
+# ⚠️ 주의: run-local.ps1, *.ps1 스크립트 파일에 실제 API 키를 하드코딩하지 마세요
+# 환경 변수나 .env 파일을 사용하세요

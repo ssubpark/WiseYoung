@@ -1,0 +1,90 @@
+spring:
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://127.0.0.1:3306/wiseyoung?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Seoul
+    username: appuser
+    password: wiseyoung123!
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MariaDBDialect
+
+
+  mail:
+
+    host: smtp.gmail.com
+    port: 587
+
+    username: ${EMAIL_USERNAME:subpark12@gmail.com}
+    password: ${EMAIL_PASSWORD:hfgadjzzkzaohcjc}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+# 공공데이터 API 설정
+public-data:
+  lh:
+    # 한국토지주택공사_공공임대주택 단지정보 조회 서비스
+    rental-house-list:
+      url: https://data.myhome.go.kr:443/rentalHouseList
+      service-key: ${LH_SERVICE_KEY:}  # 환경 변수에서 가져오기
+      encoding-key: ${LH_ENCODING_KEY:lPzs%2BxT8j7c%2B%2FkeCPNXvMnNsIiQo5vkcZuCk7p%2F6g%2FV%2FpntFixwv2NHVJIg3fB7XtBfSpnaaNzFVbEPArspfNQ%3D%3D}  # 인코딩 키 (이미 URL 인코딩된 키)
+      decoding-key: ${LH_DECODING_KEY:lPzs+xT8j7c+/keCPNXvMnNsIiQo5vkcZuCk7p/6g/V/pntFixwv2NHVJIg3fB7XtBfSpnaaNzFVbEPArspfNQ==}  # 디코딩 키 (원본 키)
+    # 두 번째 API: 한국토지주택공사_분양임대공고문 조회 서비스
+    # 엔드포인트: https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1
+    rental-notice:
+      url: ${LH_RENTAL_NOTICE_URL:https://apis.data.go.kr/B552555}
+      service-key: ${LH_RENTAL_NOTICE_SERVICE_KEY:}
+      encoding-key: ${LH_RENTAL_NOTICE_ENCODING_KEY:lPzs%2BxT8j7c%2B%2FkeCPNXvMnNsIiQo5vkcZuCk7p%2F6g%2FV%2FpntFixwv2NHVJIg3fB7XtBfSpnaaNzFVbEPArspfNQ%3D%3D}  # 인코딩 키 (이미 URL 인코딩된 키)
+      decoding-key: ${LH_RENTAL_NOTICE_DECODING_KEY:lPzs+xT8j7c+/keCPNXvMnNsIiQo5vkcZuCk7p/6g/V/pntFixwv2NHVJIg3fB7XtBfSpnaaNzFVbEPArspfNQ==}  # 디코딩 키 (원본 키)
+
+# 청년정책 API 설정
+youth-policy:
+  # 온통청년 청년정책 API
+  url: ${YOUTH_POLICY_API_URL:https://www.youthcenter.go.kr/go/ythip/getPlcy}
+  service-key: ${YOUTH_POLICY_SERVICE_KEY:346f78cb-6fd7-435e-af26-5a471734b3ac}  # API 인증키
+
+# 카카오맵 API 설정
+kakao:
+  map:
+    rest-api-key: ${KAKAO_REST_API_KEY:7b587003c2c00f816243e86c138e7fcb}  # REST API 키
+    base-url: https://dapi.kakao.com
+
+# OTP 설정
+otp:
+  expiry-minutes: 5  # 인증번호 만료 시간 (분)
+  length: 6  # 인증번호 자릿수
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:}  # 환경 변수 필수 (기본값 없음 - 보안)
+    base-url: https://generativelanguage.googleapis.com/v1  # v1 API 사용 (v1beta는 구버전, 사용하지 않음)
+    model: gemini-2.5-flash  # 사용할 모델명 (이 프로젝트에서 사용 가능한 모델: gemini-2.5-flash)
+
+
+ENCRYPTION_KEY: ${ENCRYPTION_KEY:}
